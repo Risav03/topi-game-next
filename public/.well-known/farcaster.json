@@ -7,11 +7,11 @@
   "miniapp": {
     "version": "1",
     "name": "Temple Runner",
-    "iconUrl": "https://YOUR_DOMAIN/icon.png",
-    "homeUrl": "https://YOUR_DOMAIN",
-    "splashImageUrl": "https://YOUR_DOMAIN/splash.png",
+    "iconUrl": "https://topi-game-next.vercel.app/icon.png",
+    "homeUrl": "https://topi-game-next.vercel.app",
+    "splashImageUrl": "https://topi-game-next.vercel.app/splash.png",
     "splashBackgroundColor": "#1a1a2e",
     "description": "An endless runner game built with Three.js. Run, jump, and slide through obstacles while collecting coins!",
-    "webhookUrl": "https://YOUR_DOMAIN/api/webhook"
+    "webhookUrl": "https://topi-game-next.vercel.app/api/webhook"
   }
 }
