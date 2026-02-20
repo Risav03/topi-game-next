@@ -1,0 +1,332 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    overflow: hidden;
+    background: #1a1a2e;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+#game-container {
+    width: 100vw;
+    height: 100vh;
+    position: fixed;
+    top: 0;
+    left: 0;
+}
+
+#game-container canvas {
+    display: block;
+}
+
+/* UI Overlay */
+#ui-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 100;
+}
+
+/* Score Display */
+#score-display {
+    position: absolute;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    text-align: center;
+    color: #fff;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+#score {
+    font-size: 48px;
+    font-weight: bold;
+    display: block;
+}
+
+#coins-display {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 5px;
+}
+
+.coin-icon {
+    color: #ffd700;
+    font-size: 20px;
+    animation: pulse 1s ease-in-out infinite;
+}
+
+#coins {
+    font-size: 24px;
+    color: #ffd700;
+}
+
+@keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+}
+
+/* Screens */
+.screen {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: rgba(0, 0, 0, 0.85);
+    padding: 40px 60px;
+    border-radius: 20px;
+    text-align: center;
+    color: #fff;
+    pointer-events: auto;
+    border: 3px solid #c9a227;
+    box-shadow: 0 0 30px rgba(201, 162, 39, 0.3);
+}
+
+.screen.hidden {
+    display: none;
+}
+
+.screen h1 {
+    font-size: 48px;
+    margin-bottom: 10px;
+    color: #c9a227;
+    text-transform: uppercase;
+    letter-spacing: 4px;
+}
+
+.subtitle {
+    color: #888;
+    margin-bottom: 30px;
+    font-size: 16px;
+}
+
+.controls-info {
+    background: rgba(255, 255, 255, 0.1);
+    padding: 20px;
+    border-radius: 10px;
+    margin-bottom: 30px;
+    text-align: left;
+}
+
+.controls-info p {
+    margin: 8px 0;
+    font-size: 14px;
+}
+
+.controls-info strong {
+    color: #c9a227;
+}
+
+.touch-info {
+    color: #888;
+    font-style: italic;
+}
+
+/* Buttons */
+.game-btn {
+    background: linear-gradient(180deg, #c9a227 0%, #8b7019 100%);
+    color: #fff;
+    border: none;
+    padding: 15px 50px;
+    font-size: 24px;
+    font-weight: bold;
+    border-radius: 10px;
+    cursor: pointer;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    transition: all 0.3s ease;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+}
+
+.game-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(201, 162, 39, 0.4);
+}
+
+.game-btn:active {
+    transform: translateY(0);
+}
+
+/* Game Over Screen */
+.final-score {
+    margin: 30px 0;
+    padding: 20px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 10px;
+}
+
+.final-score p {
+    font-size: 20px;
+    margin: 10px 0;
+}
+
+.final-score .total {
+    font-size: 28px;
+    color: #c9a227;
+    font-weight: bold;
+    margin-top: 20px;
+    padding-top: 15px;
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+/* Multiplier Display */
+#multiplier {
+    position: absolute;
+    top: -50px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 20px;
+    font-weight: bold;
+    color: #fff;
+    background: linear-gradient(90deg, #ff6b6b, #c9a227);
+    padding: 8px 20px;
+    border-radius: 0 0 10px 10px;
+    animation: slideDown 0.3s ease-out forwards;
+}
+
+#multiplier.hidden {
+    display: none;
+}
+
+@keyframes slideDown {
+    0% { top: -50px; }
+    100% { top: 0; }
+}
+
+@keyframes slideUp {
+    0% { top: 0; opacity: 1; }
+    100% { top: -50px; opacity: 0; }
+}
+
+/* Speed Indicator */
+#speed-indicator {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    width: 120px;
+    text-align: center;
+}
+
+#speed-bar {
+    width: 100%;
+    height: 8px;
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 4px;
+    overflow: hidden;
+    position: relative;
+}
+
+#speed-bar::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    height: 100%;
+    width: var(--speed-percent, 0%);
+    background: linear-gradient(90deg, #4ecdc4, #ff6b6b);
+    border-radius: 4px;
+    transition: width 0.3s ease;
+}
+
+#speed-text {
+    font-size: 12px;
+    color: #fff;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-top: 5px;
+    display: block;
+}
+
+/* Milestone Notification */
+#milestone {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 18px;
+    font-weight: bold;
+    color: #fff;
+    background: rgba(201, 162, 39, 0.9);
+    padding: 10px 25px;
+    border-radius: 0 0 10px 10px;
+    animation: toastIn 0.3s ease-out;
+    pointer-events: none;
+}
+
+#milestone.hidden {
+    display: none;
+}
+
+#milestone.fade-out {
+    animation: toastOut 0.3s ease-in forwards;
+}
+
+@keyframes toastIn {
+    0% { transform: translateX(-50%) translateY(-100%); }
+    100% { transform: translateX(-50%) translateY(0); }
+}
+
+@keyframes toastOut {
+    0% { transform: translateX(-50%) translateY(0); opacity: 1; }
+    100% { transform: translateX(-50%) translateY(-100%); opacity: 0; }
+}
+
+/* Near Miss Indicator */
+#near-miss {
+    position: absolute;
+    top: 30%;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 24px;
+    font-weight: bold;
+    color: #4ecdc4;
+    text-shadow: 0 0 10px rgba(78, 205, 196, 0.8);
+    animation: nearMissAnim 0.8s ease-out forwards;
+}
+
+#near-miss.hidden {
+    display: none;
+}
+
+@keyframes nearMissAnim {
+    0% { transform: translateX(-50%) translateY(0) scale(1); opacity: 1; }
+    100% { transform: translateX(-50%) translateY(-30px) scale(1.2); opacity: 0; }
+}
+
+/* Mobile Adjustments */
+@media (max-width: 600px) {
+    .screen {
+        padding: 30px 20px;
+        width: 90%;
+    }
+
+    .screen h1 {
+        font-size: 32px;
+    }
+
+    #score {
+        font-size: 36px;
+    }
+
+    .game-btn {
+        padding: 12px 40px;
+        font-size: 20px;
+    }
+    
+    #speed-indicator {
+        width: 80px;
+        right: 10px;
+    }
+    
+    #milestone {
+        font-size: 32px;
+    }
+}

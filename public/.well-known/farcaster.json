@@ -1,0 +1,17 @@
+{
+  "accountAssociation": {
+    "header": "YOUR_HEADER_FROM_FARCASTER_MANIFEST_TOOL",
+    "payload": "YOUR_PAYLOAD_FROM_FARCASTER_MANIFEST_TOOL",
+    "signature": "YOUR_SIGNATURE_FROM_FARCASTER_MANIFEST_TOOL"
+  },
+  "miniapp": {
+    "version": "1",
+    "name": "Temple Runner",
+    "iconUrl": "https://YOUR_DOMAIN/icon.png",
+    "homeUrl": "https://YOUR_DOMAIN",
+    "splashImageUrl": "https://YOUR_DOMAIN/splash.png",
+    "splashBackgroundColor": "#1a1a2e",
+    "description": "An endless runner game built with Three.js. Run, jump, and slide through obstacles while collecting coins!",
+    "webhookUrl": "https://YOUR_DOMAIN/api/webhook"
+  }
+}

@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Temple Runner - Three.js Clone</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Game Canvas Container -->
+    <div id="game-container"></div>
+
+    <!-- UI Overlay -->
+    <div id="ui-overlay">
+        <!-- Multiplier Toast (top of screen) -->
+        <div id="multiplier" class="hidden">x<span id="multiplier-value">1</span></div>
+        
+        <!-- Milestone Notification -->
+        <div id="milestone" class="hidden">
+            <span id="milestone-text"></span>
+        </div>
+        
+        <!-- Score Display -->
+        <div id="score-display">
+            <span id="score">0</span>
+            <div id="coins-display">
+                <span class="coin-icon">⬤</span>
+                <span id="coins">0</span>
+            </div>
+        </div>
+        
+        <!-- Speed Indicator -->
+        <div id="speed-indicator">
+            <div id="speed-bar"></div>
+            <span id="speed-text">SLOW</span>
+        </div>
+        
+        <!-- Start Screen -->
+        <div id="start-screen" class="screen">
+            <h1>Temple Runner</h1>
+            <p class="subtitle">A Three.js Endless Runner</p>
+            <div class="controls-info">
+                <p><strong>Controls:</strong></p>
+                <p>← → or A/D : Switch Lanes</p>
+                <p>↑ or W/Space : Jump</p>
+                <p>↓ or S : Slide</p>
+                <p class="touch-info">Touch: Swipe to move</p>
+            </div>
+            <button id="start-btn" class="game-btn">START</button>
+        </div>
+
+        <!-- Game Over Screen -->
+        <div id="gameover-screen" class="screen hidden">
+            <h1>GAME OVER</h1>
+            <div class="final-score">
+                <p>Distance: <span id="final-distance">0</span>m</p>
+                <p>Coins: <span id="final-coins">0</span></p>
+                <p>Best Multiplier: <span id="final-multiplier">1.0</span>x</p>
+                <p class="total">Score: <span id="final-score">0</span></p>
+            </div>
+            <button id="restart-btn" class="game-btn">PLAY AGAIN</button>
+        </div>
+    </div>
+
+    <!-- Three.js from CDN -->
+    <script type="importmap">
+    {
+        "imports": {
+            "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+            "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+        }
+    }
+    </script>
+
+    <!-- Game Scripts -->
+    <script type="module" src="js/main.js"></script>
+</body>
+</html>
